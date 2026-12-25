@@ -222,7 +222,7 @@ img,svg{max-width:100%}
 .photo--blobs{background-position:0% 100%}
 .photo--elephant{background-position:50% 100%}
 .photo--clog{background-position:100% 100%}
-.guide-photo,.wizard-choice-photo,.guide-cover{background-image:url('defects.webp');background-size:300% 300%;background-repeat:no-repeat;background-color:#dce5dc}
+.guide-photo,.wizard-choice-photo,.guide-cover{background-image:var(--defect-sprite,none);background-size:300% 300%;background-repeat:no-repeat;background-color:#dce5dc}
 .guide-photo{width:100%;aspect-ratio:16/10;border-radius:14px;margin-bottom:12px}
 .guide-card{min-height:0}
 .guide-card-top{margin-bottom:7px}
