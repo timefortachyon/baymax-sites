@@ -297,3 +297,10 @@ img,svg{max-width:100%}
  .result-meta{grid-template-columns:1fr 1fr}.result-notes{grid-template-columns:1fr}
  .guide-cover{height:170px}
 }
+
+/* Keep the square photo-sprite cells undistorted. */
+.guide-photo{aspect-ratio:1;height:auto}
+.wizard-choice-photo{height:auto;aspect-ratio:1}
+.guide-cover{width:min(100%,320px);height:auto;aspect-ratio:1}
+.hero-photo{width:min(100%,340px);height:auto;aspect-ratio:1}
+@media(max-width:600px){.hero-photo{height:auto}}
