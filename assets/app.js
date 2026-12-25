@@ -1,5 +1,25 @@
 (() => {
   "use strict";
+  // Load the original generated defect-photo sprite from same-site text chunks.
+  // Keeping it as text avoids binary upload tooling; it is decoded only in the visitor's browser.
+  const scriptUrl = document.currentScript && document.currentScript.src;
+  if (scriptUrl && typeof fetch === "function" && typeof URL !== "undefined") {
+    const assetBase = new URL(".", scriptUrl);
+    Promise.all(["defects.1.b64","defects.2.b64","defects.3.b64"].map(name =>
+      fetch(new URL(name, assetBase)).then(response => {
+        if (!response.ok) throw new Error("Photo asset unavailable");
+        return response.text();
+      })
+    )).then(parts => {
+      const encoded = parts.join("").replace(/\\s/g, "");
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw new Error("Invalid photo data");
+      document.documentElement.style.setProperty("--defect-sprite",
+        'url("data:image/webp;base64,' + encoded + '")');
+    }).catch(() => {
+      document.documentElement.style.setProperty("--defect-sprite", "none");
+    });
+  }
+
   const issues = [
     {
       id:"bed", slug:"first-layer-not-sticking", title:"First layer won't stick",
