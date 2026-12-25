@@ -165,7 +165,7 @@
   }
 
   if (!wizard) return;
-  const state = {step:0,issue:"",brand:"",model:"",material:"",detail:"",recent:"none",photo:null,photoUrl:""};
+  const state = {step:0,issue:"",brand:"Other / not sure",model:"",material:"",detail:"",recent:"none",photo:null,photoUrl:""};
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const getIssue = () => issues.find(x => x.id === state.issue);
   const progress = () => '<div class="wizard-progress"><div class="wizard-progress-track"><span style="width:'+(((state.step+1)/5)*100)+'%"></span></div><span>STEP '+(state.step+1)+' OF 5</span></div>';
