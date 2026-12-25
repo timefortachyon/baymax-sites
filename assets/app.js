@@ -11,7 +11,7 @@
         return response.text();
       })
     )).then(parts => {
-      const encoded = parts.join("").replace(/\\s/g, "");
+      const encoded = parts.join("").replace(/\s/g, "");
       if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw new Error("Invalid photo data");
       document.documentElement.style.setProperty("--defect-sprite",
         'url("data:image/webp;base64,' + encoded + '")');
