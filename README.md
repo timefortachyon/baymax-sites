@@ -8,7 +8,7 @@ A static, mobile-friendly FDM 3D printing troubleshooting site.
 - A tailored starting plan ranked from printer, filament, symptom details, and recent changes.
 - Nine AI-generated illustrative defect pictures, used as visual references. The sprite is stored as three small `.b64` text assets and assembled locally by the browser.
 - Searchable guide pages with original checklists and external references.
-- Optional local photo preview. In this version, images are not uploaded or AI-analyzed.
+- No photo upload yet. A future image-analysis feature needs a private server-side endpoint; the site does not pretend to analyze photos.
 - No framework, build step, database, paid API, or account system.
 
 ## Publish with GitHub Pages
@@ -22,7 +22,7 @@ A static, mobile-friendly FDM 3D printing troubleshooting site.
 The result is a structured starting hypothesis, not a guaranteed diagnosis. It does not control the printer or change slicer settings. It deliberately avoids generic repair instructions for hotends, belts, electrical parts, or mechanical service; use the exact model's manufacturer instructions.
 
 ## Photo analysis
-The current photo feature is a local preview only. Real AI photo analysis would require a separate server-side endpoint so an API key is never exposed in browser code. Do not put a Gemini or other model API key in this public repository or in frontend JavaScript. Any future analysis feature should have upload-size limits, consent, a privacy notice, and abuse/rate controls.
+Image analysis is intentionally not enabled yet. Real AI photo analysis would require a separate server-side endpoint so an API key is never exposed in browser code. Do not put a Gemini or other model API key in this public repository or in frontend JavaScript. Any future analysis feature should have upload-size limits, consent, a privacy notice, and abuse/rate controls.
 
 ## Source references
 - Virginia Tech AAD IT — https://it.aad.vt.edu/howto/3d-printing/
