@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102c28">
+  <title>LayerAid — Find and fix common 3D printing problems</title>
+  <meta name="description" content="A clear, beginner-friendly 3D printer troubleshooting guide. Diagnose first-layer failures, stringing, warping, layer shifts, spaghetti, and more.">
+  <meta property="og:title" content="LayerAid — Find and fix common 3D printing problems">
+  <meta property="og:description" content="Choose what went wrong and get a clear order of checks. Free, searchable 3D printing troubleshooting.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav-wrap" aria-label="Main navigation">
+    <a class="brand" href="./" aria-label="LayerAid home"><span class="brand-mark">L</span><span>LayerAid</span></a>
+    <div class="nav-links"><a href="#diagnose">Diagnose</a><a href="#guides">Troubleshooting guides</a><a href="about.html">About</a></div>
+    <a class="button button-dark button-nav" href="#diagnose">Fix a print <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero-wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">THE 3D PRINT TROUBLESHOOTING SIDEKICK</span>
+        <h1>A failed print is a clue. <span>Let's find it.</span></h1>
+        <p>Choose what went wrong and get a sensible order of checks. No jargon maze, no random setting changes, and no account needed.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#diagnose">Diagnose a print <span aria-hidden="true">→</span></a><a class="button button-outline" href="#guides">Browse all guides</a></div>
+        <div class="hero-meta"><span><b>09</b> common problems</span><span><b>01</b> clear next step at a time</span><span><b>0</b> sign-ups required</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="printer-card">
+          <div class="printer-card-top"><span>LayerAid / Print check</span><span class="live-dot">READY</span></div>
+          <div class="print-preview"><span class="print-alert">ISSUE FOUND</span><div class="print-shape"></div></div>
+          <div class="issue-summary"><div><strong>First layer not sticking</strong><small>Start with the basics</small></div><span class="issue-pill">3 checks</span></div>
+          <div class="mini-progress"><span></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="trust-strip" aria-label="Site features"><span><b>✓</b> Free to use</span><span><b>✓</b> No account or upload</span><span><b>✓</b> Works on mobile</span><span><b>✓</b> Manufacturer references</span></div>
+
+  <section class="diagnose-section" id="diagnose">
+    <div class="diagnose-shell">
+      <div class="diagnose-head">
+        <div><span class="kicker">01 / QUICK DIAGNOSIS</span><h2>What happened to your print?</h2><p>Pick the closest match. Then add your printer and filament so the first checks make more sense.</p></div>
+        <span class="step-count">ABOUT 30 SECONDS</span>
+      </div>
+      <form id="diagnostic-form">
+        <span class="form-label">Choose the symptom <small>Not sure? Pick the one that looks most like your print.</small></span>
+        <div class="symptom-grid">
+          <label class="symptom-option"><input type="radio" name="symptom" value="bed" required><span><em>▱</em><b>First layer won't stick</b><small>Edges lift or lines drag</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="stringing"><span><em>〰</em><b>Stringing / wisps</b><small>Thin hairs between parts</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="spaghetti"><span><em>⌁</em><b>Spaghetti / came loose</b><small>Filament piled up</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="warping"><span><em>⌒</em><b>Warping</b><small>Corners curl upward</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="shift"><span><em>⇆</em><b>Layer shift</b><small>Layers move sideways</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="under"><span><em>⋯</em><b>Weak or missing lines</b><small>Gaps in walls or top</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="blobs"><span><em>●</em><b>Blobs / zits</b><small>Small bumps on the wall</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="elephant"><span><em>⬟</em><b>Elephant's foot</b><small>Bottom edge bulges out</small></span></label>
+          <label class="symptom-option"><input type="radio" name="symptom" value="clog"><span><em>⊘</em><b>Possible nozzle clog</b><small>Little or no filament</small></span></label>
+        </div>
+        <div class="select-row">
+          <div class="field"><label for="printer">Printer family</label><select id="printer" name="printer"><option value="other">Other / not sure</option><option value="bambu">Bambu Lab</option><option value="creality">Creality</option><option value="prusa">Prusa</option></select></div>
+          <div class="field"><label for="material">Filament</label><select id="material" name="material"><option value="unsure">Not sure</option><option value="PLA">PLA</option><option value="PETG">PETG</option><option value="ABS">ABS / ASA</option><option value="TPU">TPU / flexible</option></select></div>
+          <div class="field"><label for="recent">What changed recently?</label><select id="recent" name="recent"><option value="nothing">Nothing / not sure</option><option value="filament">New filament spool</option><option value="plate">Changed plate or nozzle</option><option value="moved">Moved the printer</option><option value="settings">Changed slicer settings</option></select></div>
+        </div>
+        <div class="form-actions"><button class="button button-dark" type="submit">Find my next checks <span aria-hidden="true">→</span></button><span class="form-note">Your answers stay in this browser. Nothing is uploaded.</span></div>
+      </form>
+      <section id="diagnostic-result" class="result-panel" aria-live="polite" hidden></section>
+    </div>
+  </section>
+
+  <section class="section" id="guides">
+    <div class="section-heading">
+      <span class="kicker">02 / THE TROUBLESHOOTING LIBRARY</span>
+      <h2>Find the failure that looks like yours.</h2>
+      <p>Short, ordered checklists for the problems that frustrate makers most. Start with the simple things before changing machine settings.</p>
+    </div>
+    <div class="guide-toolbar">
+      <div><strong id="guide-count">9 guides</strong><span class="form-note"> · choose a problem to open its guide</span></div>
+      <label class="guide-search"><span class="skip-link">Search guides</span><input id="guide-search" type="search" placeholder="Search a problem…" aria-label="Search troubleshooting guides"></label>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" data-search="bed adhesion first layer plate not sticking" href="guides/first-layer-not-sticking.html"><div class="guide-card-top"><span class="guide-icon">▱</span><span class="guide-number">GUIDE 01</span></div><h3>First layer won't stick</h3><p>The print lifts, slides, or gets dragged around.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="stringing oozing hairs wisps filament" href="guides/stringing.html"><div class="guide-card-top"><span class="guide-icon">〰</span><span class="guide-number">GUIDE 02</span></div><h3>Stringing and wisps</h3><p>Fine plastic hairs stretch between separate parts.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="spaghetti detached failed loose print" href="guides/spaghetti.html"><div class="guide-card-top"><span class="guide-icon">⌁</span><span class="guide-number">GUIDE 03</span></div><h3>Spaghetti / print came loose</h3><p>The printer keeps going, but the part is no longer attached.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="warping curling corners lift bed" href="guides/warping.html"><div class="guide-card-top"><span class="guide-icon">⌒</span><span class="guide-number">GUIDE 04</span></div><h3>Warping and lifted corners</h3><p>Corners curl upward or the bottom edge pulls away.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="layer shift offset sideways" href="guides/layer-shift.html"><div class="guide-card-top"><span class="guide-icon">⇆</span><span class="guide-number">GUIDE 05</span></div><h3>Layer shift</h3><p>Upper layers suddenly move sideways from the lower ones.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="under extrusion gaps weak walls missing lines" href="guides/under-extrusion.html"><div class="guide-card-top"><span class="guide-icon">⋯</span><span class="guide-number">GUIDE 06</span></div><h3>Under-extrusion</h3><p>Gaps, weak walls, or missing lines appear in the print.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="blobs zits bumps pimples seam" href="guides/blobs-and-zits.html"><div class="guide-card-top"><span class="guide-icon">●</span><span class="guide-number">GUIDE 07</span></div><h3>Blobs and zits</h3><p>Small bumps appear on the outside of the model.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="elephant foot bottom bulge first layer flare" href="guides/elephants-foot.html"><div class="guide-card-top"><span class="guide-icon">⬟</span><span class="guide-number">GUIDE 08</span></div><h3>Elephant's foot</h3><p>The bottom few layers bulge wider than the rest.</p><span class="arrow">Open guide ↗</span></a>
+      <a class="guide-card" data-search="clogged nozzle blockage not extruding filament" href="guides/clogged-nozzle.html"><div class="guide-card-top"><span class="guide-icon">⊘</span><span class="guide-number">GUIDE 09</span></div><h3>Possible clogged nozzle</h3><p>Filament output becomes weak, uneven, or stops.</p><span class="arrow">Open guide ↗</span></a>
+      <div class="no-results" id="no-results" hidden>No matching guide yet. Try another word or browse all nine topics.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><span class="kicker">03 / A BETTER WAY TO TROUBLESHOOT</span><h2>Less random tweaking. More useful tests.</h2><p>The goal is not to change five settings at once. It is to narrow the cause without making a second problem.</p></div>
+    <div class="how-grid">
+      <article class="how-card"><span class="num">STEP 01</span><h3>Match the symptom</h3><p>Choose the visible failure, not the fix you suspect. A lifted corner and a shifted layer can look related but need different checks.</p></article>
+      <article class="how-card"><span class="num">STEP 02</span><h3>Check the basics first</h3><p>Start with the plate, filament, profile, and anything that changed recently. These checks are usually simpler than machine maintenance.</p></article>
+      <article class="how-card"><span class="num">STEP 03</span><h3>Test one change</h3><p>Run a small test after changing one thing. That makes it easier to tell which change helped—or made the print worse.</p></article>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="note-band"><div><h2>Not sure which guide fits?</h2><p>Use the diagnosis form. It gives you a starting checklist based on your symptom, printer family, filament, and recent changes.</p></div><a class="button button-dark" href="#diagnose">Start diagnosis ↗</a></div>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-wrap"><div><a class="brand footer-brand" href="./"><span class="brand-mark">L</span><span>LayerAid</span></a><p class="footer-copy">Independent, beginner-friendly troubleshooting for FDM 3D printing. Always follow the manual and maintenance instructions for your exact printer.</p></div><div class="footer-links"><a href="#guides">Guides</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="https://github.com/timefortachyon/baymax-sites" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></div></footer>
+</body>
+</html>
