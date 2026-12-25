@@ -1,39 +1,31 @@
 # LayerAid
 
-A static, mobile-friendly FDM 3D printing troubleshooting site with:
-- A browser-only guided diagnostic (no API or backend).
-- Nine original symptom guides.
-- Search across the guide library.
-- Privacy page and sitemap.
+A static, mobile-friendly FDM 3D printing troubleshooting site.
+
+## Features
+- A five-question, one-at-a-time diagnostic wizard.
+- Nine symptom-specific question branches.
+- A tailored starting plan ranked from printer, filament, symptom details, and recent changes.
+- Nine AI-generated illustrative defect pictures, used as visual references.
+- Searchable guide pages with original checklists and external references.
+- Optional local photo preview. In this version, images are not uploaded or AI-analyzed.
+- No framework, build step, database, paid API, or account system.
 
 ## Publish with GitHub Pages
-
-1. Open this repository on GitHub.
+1. Open the repository on GitHub.
 2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Choose **Deploy from a branch**.
 4. Select branch **main** and folder **/(root)**, then save.
-5. After GitHub finishes publishing, the project site should be available at:
-   https://timefortachyon.github.io/baymax-sites/
+5. The expected project URL is https://timefortachyon.github.io/baymax-sites/
 
-The repository must remain public for GitHub Pages on GitHub Free.
+## Diagnostic limitations
+The result is a structured starting hypothesis, not a guaranteed diagnosis. It does not control the printer or change slicer settings. It deliberately avoids generic repair instructions for hotends, belts, electrical parts, or mechanical service; use the exact model's manufacturer instructions.
 
-## Domain
-
-You do not need to buy a domain to launch. The GitHub Pages address above is free. If you later connect a custom domain, update `sitemap.xml` and any canonical/social URLs at that time.
-
-## Technical notes
-
-- No framework, build step, server, paid API, account system, analytics, or ad script.
-- The diagnostic works locally in the visitor's browser.
-- The site does not collect diagnostic answers.
-- All guide recommendations are general starting points. Always follow the manual for the exact printer, nozzle, plate, and filament.
-
-## Accuracy and safety
-
-The site is independent and is not affiliated with any printer brand. Maintenance, hot-end work, belt checks, and electrical repairs are intentionally referred to model-specific manufacturer instructions rather than generic procedures.
+## Photo analysis
+The current photo feature is a local preview only. Real AI photo analysis would require a separate server-side endpoint so an API key is never exposed in browser code. Do not put a Gemini or other model API key in this public repository or in frontend JavaScript. Any future analysis feature should have upload-size limits, consent, a privacy notice, and abuse/rate controls.
 
 ## Source references
-
-- Virginia Tech College of Architecture, Arts, and Design — 3D printing guides: https://it.aad.vt.edu/howto/3d-printing/
+- Virginia Tech AAD IT — https://it.aad.vt.edu/howto/3d-printing/
 - Prusa Knowledge Base — https://help.prusa3d.com/
 - MatterHackers — https://www.matterhackers.com/articles/3d-printer-troubleshooting-guide
+- Google Gemini image understanding — https://ai.google.dev/gemini-api/docs/generate-content/image-understanding
