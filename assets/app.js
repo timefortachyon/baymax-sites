@@ -261,7 +261,7 @@
       "This is a starting hypothesis, not a guaranteed diagnosis."
     ].join("\\n");
     wizard.innerHTML = '<div class="diagnosis-result">'+
-      '<div class="result-banner"><span class="kicker">YOUR PERSONALIZED STARTING PLAN</span><h3>'+escapeHtml(r.issue.title)+'</h3><p>Built from your printer, filament, and the detail you selected.</p></div>'+
+      '<div class="result-banner"><span class="kicker">YOUR PERSONALIZED STARTING PLAN</span><h3>'+escapeHtml(r.issue.title)+'</h3><p>Ranked using your printer brand, filament, visible clue, and recent changes.</p></div>'+
       '<div class="result-meta"><span><b>Printer</b>'+escapeHtml(r.machine)+'</span><span><b>Filament</b>'+escapeHtml(r.material)+'</span><span><b>Clue</b>'+escapeHtml(r.choice.label)+'</span></div>'+
       '<section class="result-reason"><span class="kicker">MOST RELEVANT STARTING POINT</span><h4>'+escapeHtml(r.choice.cause)+'</h4><p>'+escapeHtml(r.choice.why)+'</p></section>'+
       (r.context?'<section class="result-reason context-reason"><span class="kicker">SECOND CLUE FROM YOUR ANSWERS</span><h4>'+escapeHtml(r.context.title)+'</h4><p>'+escapeHtml(r.context.reason)+'</p></section>':"")+
@@ -269,7 +269,7 @@
       '<div class="result-notes"><section><strong>Filament note · '+escapeHtml(r.material)+'</strong><p>'+escapeHtml(r.materialNote)+'</p></section><section><strong>Printer note</strong><p>'+escapeHtml(r.machineNote)+'</p></section></div>'+
       '<div class="safety-note"><strong>Important</strong><p>'+escapeHtml(r.caution)+'</p></div>'+
       (state.photoUrl?'<div class="result-photo"><img src="'+state.photoUrl+'" alt="Your photo, kept locally in this browser"><span>Your photo is attached to this result locally. It was not uploaded or analyzed.</span></div>':"")+
-      '<p class="result-disclaimer">This is a ranked starting point based on your answers, not a guaranteed diagnosis. Change one thing at a time, and follow the instructions for your exact printer and filament.</p>'+
+      '<p class="result-disclaimer">This is a ranked starting point, not a guaranteed diagnosis. Your model name is shown for reference; model-specific repair steps still need the manual for that exact machine. Change one thing at a time.</p>'+
       '<div class="result-actions"><a class="button button-dark" href="guides/'+r.issue.slug+'.html">Read the full '+escapeHtml(r.issue.title)+' guide ↗</a><button class="button button-outline" type="button" data-copy>Copy my plan</button><button class="button button-outline" type="button" data-restart>Start over</button></div>'+
       '</div>';
     const copy=wizard.querySelector("[data-copy]");
