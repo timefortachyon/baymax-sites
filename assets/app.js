@@ -185,7 +185,7 @@
   }
 
   if (!wizard) return;
-  const state = {step:0,issue:"",brand:"Other / not sure",model:"",material:"",detail:"",recent:"none",photo:null,photoUrl:""};
+  const state = {step:0,issue:"",brand:"Other / not sure",model:"",material:"",detail:"",recent:"none"};
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const getIssue = () => issues.find(x => x.id === state.issue);
   const progress = () => '<div class="wizard-progress"><div class="wizard-progress-track"><span style="width:'+(((state.step+1)/5)*100)+'%"></span></div><span>STEP '+(state.step+1)+' OF 5</span></div>';
@@ -210,9 +210,9 @@
         '<label class="wizard-answer"><input type="radio" name="detail" value="'+x.value+'" '+(state.detail===x.value?"checked":"")+'><span>'+escapeHtml(x.label)+'</span></label>'
       ).join("")+'</div>';
     } else if (state.step===4) {
-      body = '<span class="kicker">QUESTION 5</span><h3>Did anything change before this print?</h3><p class="wizard-intro">A recent change is often a useful clue. Pick the closest answer, or leave it as “nothing obvious”.</p><div class="wizard-answer-list">'+changes.map(x=>
+      body = '<span class="kicker">QUESTION 5</span><h3>Did anything change before this print?</h3><p class="wizard-intro">A recent change is often the best clue. Pick the closest answer.</p><div class="wizard-answer-list">'+changes.map(x=>
         '<label class="wizard-answer"><input type="radio" name="recent" value="'+x[0]+'" '+(state.recent===x[0]?"checked":"")+'><span>'+x[1]+'</span></label>'
-      ).join("")+'</div><div class="photo-input-block"><label for="photo-file">Add a photo (optional)</label><input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp"><small>Photo preview only: this version does not send or AI-analyze your image. Maximum 5 MB. Your photo stays in this browser.</small>'+(state.photoUrl?'<div class="photo-preview"><img src="'+state.photoUrl+'" alt="Your uploaded print photo preview"><span>'+escapeHtml(state.photo.name)+' · stored in this tab only</span></div>':"")+'</div>';
+      ).join("")+'</div>';
     }
     const final = state.step===4;
     wizard.innerHTML = progress()+
@@ -235,7 +235,13 @@
     const firstChecks=primary.checks.slice();
     if (context) context.checks.forEach(x=>{if(!firstChecks.includes(x)&&firstChecks.length<6)firstChecks.push(x);});
     const materialNote=materialNotes[state.material] || materialNotes["Not sure"];
-    const machineNote=machineNotes[state.brand] || machineNotes["Other / not sure"];
+    let machineNote=machineNotes[state.brand] || machineNotes["Other / not sure"];
+    const exactModel=String(state.model || "").trim().toUpperCase().replace(/\s+/g," ");
+    if(state.brand==="Bambu Lab" && exactModel==="P1S") {
+      machineNote="For a Bambu Lab P1S: compare the physical build plate with the plate selected in Bambu Studio. Bambu Lab notes that plate contamination and incorrect plate selection can contribute to adhesion problems. Follow the cleaning and compatibility guidance for your exact plate: https://blog.bambulab.com/quality-assurance-and-operations-update/";
+    } else if(state.brand==="Bambu Lab" && /^(P1P|X1|X1C|A1|A1 MINI)$/.test(exactModel)) {
+      machineNote="For this Bambu Lab model: verify the selected printer, build plate, nozzle, and filament profiles match the hardware actually installed. Use model-specific Bambu Lab documentation for calibration and maintenance.";
+    }
     const caution=cautionByIssue[state.issue] || "Follow the instructions for your exact printer and material. Stop if the machine behaves unusually.";
     const machine=(state.brand && state.brand!=="Other / not sure" ? state.brand : "")+(state.model ? (state.brand && state.brand!=="Other / not sure"?" ":"")+state.model : "");
     return {issue,choice:primary,context,checks:firstChecks.slice(0,6),materialNote,machineNote,caution,machine:machine||"Printer not specified",material:state.material||"Not sure"};
@@ -259,7 +265,7 @@
       "Printer note: "+r.machineNote,
       "Safety: "+r.caution,
       "This is a starting hypothesis, not a guaranteed diagnosis."
-    ].join("\\n");
+    ].join("\n");
     wizard.innerHTML = '<div class="diagnosis-result">'+
       '<div class="result-banner"><span class="kicker">YOUR PERSONALIZED STARTING PLAN</span><h3>'+escapeHtml(r.issue.title)+'</h3><p>Ranked using your printer brand, filament, visible clue, and recent changes.</p></div>'+
       '<div class="result-meta"><span><b>Printer</b>'+escapeHtml(r.machine)+'</span><span><b>Filament</b>'+escapeHtml(r.material)+'</span><span><b>Clue</b>'+escapeHtml(r.choice.label)+'</span></div>'+
@@ -268,8 +274,7 @@
       '<section class="result-checks"><h4>Check these in order</h4><ol>'+r.checks.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ol></section>'+
       '<div class="result-notes"><section><strong>Filament note · '+escapeHtml(r.material)+'</strong><p>'+escapeHtml(r.materialNote)+'</p></section><section><strong>Printer note</strong><p>'+escapeHtml(r.machineNote)+'</p></section></div>'+
       '<div class="safety-note"><strong>Important</strong><p>'+escapeHtml(r.caution)+'</p></div>'+
-      (state.photoUrl?'<div class="result-photo"><img src="'+state.photoUrl+'" alt="Your photo, kept locally in this browser"><span>Your photo is attached to this result locally. It was not uploaded or analyzed.</span></div>':"")+
-      '<p class="result-disclaimer">This is a ranked starting point, not a guaranteed diagnosis. Your model name is shown for reference; model-specific repair steps still need the manual for that exact machine. Change one thing at a time.</p>'+
+      '<p class="result-disclaimer">This is a ranked starting point, not a guaranteed diagnosis. Your model is used only where LayerAid has a verified note for it; otherwise, follow the manual for your exact machine. Change one thing at a time.</p>'+
       '<div class="result-actions"><a class="button button-dark" href="guides/'+r.issue.slug+'.html">Read the full '+escapeHtml(r.issue.title)+' guide ↗</a><button class="button button-outline" type="button" data-copy>Copy my plan</button><button class="button button-outline" type="button" data-restart>Start over</button></div>'+
       '</div>';
     const copy=wizard.querySelector("[data-copy]");
@@ -286,20 +291,7 @@
     if(target.name==="material")state.material=target.value;
     if(target.name==="detail")state.detail=target.value;
     if(target.name==="recent")state.recent=target.value;
-    if(target.id==="photo-file"){
-      const file=target.files && target.files[0];
-      const error=wizard.querySelector("#wizard-error");
-      if(!file){state.photo=null;state.photoUrl="";return;}
-      if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){
-        state.photo=null;state.photoUrl="";
-        if(error){error.hidden=false;error.textContent="Choose a JPG, PNG, or WEBP image smaller than 5 MB.";}
-        target.value="";
-        return;
-      }
-      if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
-      state.photo=file;state.photoUrl=URL.createObjectURL(file);
-      renderStep();
-    }
+
   });
   wizard.addEventListener("input",event=>{
     if(event.target.name==="model")state.model=event.target.value.slice(0,60);
@@ -319,8 +311,7 @@
     if(back){state.step=Math.max(0,state.step-1);renderStep();}
     if(generate)renderReport();
     if(restart){
-      if(state.photoUrl)URL.revokeObjectURL(state.photoUrl);
-      Object.assign(state,{step:0,issue:"",brand:"",model:"",material:"",detail:"",recent:"none",photo:null,photoUrl:""});
+      Object.assign(state,{step:0,issue:"",brand:"Other / not sure",model:"",material:"",detail:"",recent:"none"});
       renderStep();
       wizard.scrollIntoView({behavior:"smooth",block:"start"});
     }
