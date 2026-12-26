@@ -6,7 +6,7 @@ A static, mobile-friendly FDM 3D printing troubleshooting site.
 - A five-question, one-at-a-time diagnostic wizard.
 - Nine symptom-specific question branches.
 - A tailored starting plan ranked from printer, filament, symptom details, and recent changes.
-- Nine AI-generated illustrative defect pictures, used as visual references. The sprite is stored as three small `.b64` text assets and assembled locally by the browser.
+- Nine original, standalone SVG illustrations, one for each failure type. They are sharp at any screen size and do not rely on a shared image sprite.
 - Searchable guide pages with original checklists and external references.
 - No photo upload yet. A future image-analysis feature needs a private server-side endpoint; the site does not pretend to analyze photos.
 - No framework, build step, database, paid API, or account system.
