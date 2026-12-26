@@ -44,7 +44,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .hero-facts b{color:var(--ink);font-size:.8rem}
 .hero-facts i{width:4px;height:4px;border-radius:50%;background:#c3c8bc}
 .hero-visual{position:relative;max-width:520px;width:100%;justify-self:end}
-.hero-image{aspect-ratio:1.04/1;width:100%;border-radius:27px 27px 27px 8px;background-color:#353b32;background-image:var(--defect-sprite,none);background-size:300% 300%;background-position:100% 0%;background-repeat:no-repeat;box-shadow:var(--shadow);border:7px solid white}
+.hero-image{aspect-ratio:1.04/1;width:100%;border-radius:27px 27px 27px 8px;background-color:#353b32;background-image:none;background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:var(--shadow);border:7px solid white}
 .hero-image-label{position:absolute;left:-35px;bottom:25px;padding:17px 20px 18px;border-radius:13px;background:#fffefa;box-shadow:0 12px 35px rgba(23,29,25,.15);display:grid;gap:3px;min-width:230px}
 .case-tag,.guide-number{font-size:.63rem;letter-spacing:.12em;font-weight:900;color:#789a47}
 .hero-image-label strong{font-size:1rem;letter-spacing:-.03em}
@@ -73,7 +73,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .wizard-issue input,.wizard-answer input,.wizard-radio input{position:absolute;opacity:0;pointer-events:none}
 .wizard-choice{height:100%;display:flex;flex-direction:column;gap:7px;padding:8px 8px 12px;border:1px solid #e5e7de;border-radius:13px;background:#fff;transition:border .17s ease,background .17s ease,transform .17s ease}
 .wizard-choice:hover{transform:translateY(-2px);border-color:#c3d5a8}
-.wizard-choice-photo{aspect-ratio:1.9/1;width:100%;border-radius:8px;background-image:var(--defect-sprite,none);background-size:300% 300%;background-repeat:no-repeat;background-color:#e3e8de}
+.wizard-choice-photo{aspect-ratio:1.9/1;width:100%;border-radius:8px;background-image:none;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#e3e8de}
 .wizard-choice strong{font-size:.85rem;line-height:1.25;padding:0 3px}
 .wizard-choice small{font-size:.72rem;color:var(--muted);line-height:1.35;padding:0 3px}
 .wizard-issue input:checked+.wizard-choice{border-color:#7e9f4d;background:#f6faee;box-shadow:inset 0 0 0 1px #7e9f4d}
@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .guide-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e2e4d9;border-radius:14px;background:#fffefa;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border .18s ease}
 .guide-card:hover{transform:translateY(-4px);border-color:#cbd8bb;box-shadow:var(--shadow)}
-.guide-photo,.guide-cover{background-image:var(--defect-sprite,none);background-size:300% 300%;background-repeat:no-repeat;background-color:#e2e8dd}
+.guide-photo,.guide-cover{background-image:none;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#e2e8dd}
 .guide-photo{width:100%;aspect-ratio:16/10}
 .guide-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:15px 16px 16px}
 .guide-number{font-size:.62rem;letter-spacing:.12em;color:#80964c;font-weight:900}
