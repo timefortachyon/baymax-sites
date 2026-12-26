@@ -1,29 +1,9 @@
 (() => {
   "use strict";
-  // Load the original generated defect-photo sprite from same-site text chunks.
-  // Keeping it as text avoids binary upload tooling; it is decoded only in the visitor's browser.
-  const scriptUrl = document.currentScript && document.currentScript.src;
-  if (scriptUrl && typeof fetch === "function" && typeof URL !== "undefined") {
-    const assetBase = new URL(".", scriptUrl);
-    Promise.all(["defects.1.b64","defects.2.b64","defects.3.b64"].map(name =>
-      fetch(new URL(name, assetBase)).then(response => {
-        if (!response.ok) throw new Error("Photo asset unavailable");
-        return response.text();
-      })
-    )).then(parts => {
-      const encoded = parts.join("").replace(/\s/g, "");
-      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw new Error("Invalid photo data");
-      document.documentElement.style.setProperty("--defect-sprite",
-        'url("data:image/webp;base64,' + encoded + '")');
-    }).catch(() => {
-      document.documentElement.style.setProperty("--defect-sprite", "none");
-    });
-  }
-
   const issues = [
     {
       id:"bed", slug:"first-layer-not-sticking", title:"First layer won't stick",
-      photo:"photo--bed", short:"The print lifts, slides, or gets dragged around.",
+      art:"photo--bed", short:"The print lifts, slides, or gets dragged around.",
       question:"What does the first layer look like?",
       choices:[
         {value:"separate",label:"The lines sit apart or look round",cause:"First-layer setup or plate-profile mismatch",why:"Separate or rounded lines suggest the first layer may not be placed consistently, or the selected plate profile may not match the surface installed.",checks:["Compare the physical build plate with the plate selected in the slicer.","Clean and fully dry the plate using its manufacturer's instructions.","Run the printer's normal first-layer or bed-calibration procedure.","Watch a small first-layer test before retrying the full model."]},
@@ -34,7 +14,7 @@
     },
     {
       id:"stringing", slug:"stringing", title:"Stringing and wisps",
-      photo:"photo--stringing", short:"Fine plastic hairs stretch between separate parts.",
+      art:"photo--stringing", short:"Fine plastic hairs stretch between separate parts.",
       question:"What do the strands look like?",
       choices:[
         {value:"fine",label:"Very fine hairs between separate parts",cause:"Filament condition or travel/retraction profile",why:"Fine wisps can be related to moisture, temperature, or retraction. The right first check is the material and printer profile, not a copied setting.",checks:["Check the spool's storage history and the filament maker's drying guidance.","Confirm the slicer profile matches the exact filament and printer.","Run a small stringing test with the existing profile.","If needed, adjust one temperature or retraction variable within manufacturer guidance."]},
@@ -45,7 +25,7 @@
     },
     {
       id:"spaghetti", slug:"spaghetti", title:"Spaghetti / print came loose",
-      photo:"photo--spaghetti", short:"The printer keeps going, but the part is no longer attached.",
+      art:"photo--spaghetti", short:"The printer keeps going, but the part is no longer attached.",
       question:"What happened just before the loose filament appeared?",
       choices:[
         {value:"part-loose",label:"The whole part lifted off the plate",cause:"The part lost bed adhesion",why:"When the entire part detaches, plate condition, first-layer quality, and the model's contact area are the first clues.",checks:["Stop the failed job using the normal controls.","Wait for hot surfaces and moving parts to become safe before clearing anything.","Check plate compatibility and cleanliness.","Review the first layer and consider a brim if the model has a small footprint."]},
@@ -56,7 +36,7 @@
     },
     {
       id:"warping", slug:"warping", title:"Warping and lifted corners",
-      photo:"photo--warping", short:"Corners curl upward or the bottom edge pulls away.",
+      art:"photo--warping", short:"Corners curl upward or the bottom edge pulls away.",
       question:"Where do you see the warping?",
       choices:[
         {value:"bottom-corners",label:"One or more bottom corners curl upward",cause:"Cooling shrinkage combined with weak edge adhesion",why:"Curling corners often show up when the part contracts as it cools or the edges do not grip the plate evenly.",checks:["Clean and dry the plate as its maker recommends.","Confirm the selected plate profile matches the installed surface.","Consider a brim for wide flat parts or sharp corners.","Keep the printer away from drafts and follow enclosure guidance for the material."]},
@@ -67,7 +47,7 @@
     },
     {
       id:"shift", slug:"layer-shift", title:"Layer shift",
-      photo:"photo--shift", short:"Upper layers suddenly move sideways from the lower ones.",
+      art:"photo--shift", short:"Upper layers suddenly move sideways from the lower ones.",
       question:"How does the shift appear?",
       choices:[
         {value:"single-step",label:"One sharp sideways step, then it continues normally",cause:"A collision or movement obstruction is a likely first check",why:"A sudden, clean offset can happen after the toolhead or bed meets an obstruction or the printer is bumped.",checks:["Stop and let the printer become idle before inspecting it.","Check for a curled edge, blob, or loose support that could have been struck.","Look for objects or cables in the printer's movement path.","Use the manufacturer's model-specific service guidance if the shift repeats."]},
@@ -78,7 +58,7 @@
     },
     {
       id:"under", slug:"under-extrusion", title:"Under-extrusion",
-      photo:"photo--under", short:"Gaps, weak walls, or missing lines appear in the print.",
+      art:"photo--under", short:"Gaps, weak walls, or missing lines appear in the print.",
       question:"What do the missing lines look like?",
       choices:[
         {value:"gaps",label:"Gaps appear across walls or top surfaces",cause:"Filament feed, profile, or flow mismatch",why:"Gaps can come from an interrupted feed or a profile that does not match the nozzle and material.",checks:["Check that the spool turns freely and the filament is not tangled.","Verify the slicer profile matches the material and installed nozzle.","Think about whether the issue began after a spool, nozzle, or profile change.","Use the printer's documented reload procedure if needed."]},
@@ -89,7 +69,7 @@
     },
     {
       id:"blobs", slug:"blobs-and-zits", title:"Blobs and zits",
-      photo:"photo--blobs", short:"Small bumps appear on the outside of the model.",
+      art:"photo--blobs", short:"Small bumps appear on the outside of the model.",
       question:"Where do the bumps appear?",
       choices:[
         {value:"vertical-line",label:"They form a vertical line on one side",cause:"The layer seam is a strong first clue",why:"Bumps that repeat in one vertical line can line up with the layer start/stop seam.",checks:["Preview the seam position in your slicer.","Try moving the seam to a less visible edge on a small test.","Confirm the correct material profile is selected.","Only then test one small setting change if the profile guide suggests it."]},
@@ -100,7 +80,7 @@
     },
     {
       id:"elephant", slug:"elephants-foot", title:"Elephant's foot",
-      photo:"photo--elephant", short:"The bottom few layers bulge wider than the rest.",
+      art:"photo--elephant", short:"The bottom few layers bulge wider than the rest.",
       question:"How much of the print is wider?",
       choices:[
         {value:"bottom-only",label:"Only the first few layers flare outward",cause:"First-layer compression or elephant's-foot compensation",why:"A flare limited to the bottom edge is consistent with first-layer compression or slicer compensation.",checks:["Inspect whether the first layer looks excessively squashed.","Confirm the correct plate and material profile are selected.","Look for elephant's-foot compensation in the slicer and read its help text.","Make one small test change; do not guess at Z-offset."]},
@@ -111,7 +91,7 @@
     },
     {
       id:"clog", slug:"clogged-nozzle", title:"Possible clogged nozzle",
-      photo:"photo--clog", short:"Filament output becomes weak, uneven, or stops.",
+      art:"photo--clog", short:"Filament output becomes weak, uneven, or stops.",
       question:"What happens when the printer tries to extrude?",
       choices:[
         {value:"none",label:"No filament comes out",cause:"Feed path or nozzle obstruction needs checking",why:"No output can have several causes, including a spool snag or an obstruction. Start with checks that do not involve disassembly.",checks:["Stop the print using the normal controls.","Check for an obvious spool snag when the printer is idle.","Verify the selected material and nozzle profile.","Follow the printer maker's official maintenance procedure."]},
@@ -195,7 +175,7 @@
     let body = "";
     if (state.step===0) {
       body = '<span class="kicker">QUESTION 1</span><h3>What went wrong?</h3><p class="wizard-intro">Choose the picture and description that come closest to your print.</p><div class="wizard-issue-grid">'+issues.map(x =>
-        '<label class="wizard-issue"><input type="radio" name="issue" value="'+x.id+'" '+(state.issue===x.id?"checked":"")+'><span class="wizard-choice"><span class="wizard-choice-photo '+x.photo+'" role="img" aria-label="Illustrative photo: '+escapeHtml(x.title)+'"></span><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.short)+'</small></span></label>'
+        '<label class="wizard-issue"><input type="radio" name="issue" value="'+x.id+'" '+(state.issue===x.id?"checked":"")+'><span class="wizard-choice"><span class="wizard-choice-photo '+x.art+'" role="img" aria-label="Illustrative photo: '+escapeHtml(x.title)+'"></span><strong>'+escapeHtml(x.title)+'</strong><small>'+escapeHtml(x.short)+'</small></span></label>'
       ).join("")+'</div>';
     } else if (state.step===1) {
       const brands=["Bambu Lab","Creality","Prusa","Anycubic","Elegoo","Other / not sure"];
