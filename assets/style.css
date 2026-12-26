@@ -239,3 +239,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
  .related-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+
+/* Original, category-specific vector art. Each class has its own standalone SVG. */
+.hero-image,.wizard-choice-photo,.guide-photo,.guide-cover{
+  background-image:none!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-color:#e4ebe5;
+}
+.photo--bed{background-image:url('images/bed-adhesion.svg')!important}
+.photo--stringing{background-image:url('images/stringing.svg')!important}
+.photo--spaghetti{background-image:url('images/spaghetti.svg')!important}
+.photo--warping{background-image:url('images/warping.svg')!important}
+.photo--shift{background-image:url('images/layer-shift.svg')!important}
+.photo--under{background-image:url('images/under-extrusion.svg')!important}
+.photo--blobs{background-image:url('images/blobs-and-zits.svg')!important}
+.photo--elephant{background-image:url('images/elephants-foot.svg')!important}
+.photo--clog{background-image:url('images/nozzle-clog.svg')!important}
